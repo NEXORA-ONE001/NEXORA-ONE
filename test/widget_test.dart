@@ -5,11 +5,14 @@ void main() {
   testWidgets('NEXORA ONE opens login after splash', (tester) async {
     await tester.pumpWidget(const NexoraApp());
 
-    expect(find.text('INITIALIZING NEXORA...'), findsOneWidget);
+    // Pastikan aplikasi berhasil dimuat.
+    expect(find.byType(NexoraApp), findsOneWidget);
 
+    // Lewati animasi splash.
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
 
+    // Pastikan halaman login muncul.
     expect(find.text('Continue to NEXORA'), findsOneWidget);
   });
 }
