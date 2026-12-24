@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'core/theme/app_theme.dart';
-import 'features/home/presentation/home_screen.dart';
+import 'features/auth/presentation/login_screen.dart';
 
 class NexoraApp extends StatelessWidget {
   const NexoraApp({super.key});
@@ -14,7 +14,7 @@ class NexoraApp extends StatelessWidget {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.dark,
-      home: const HomeScreen(),
+      home: const LoginScreen(),
     );
   }
 }
