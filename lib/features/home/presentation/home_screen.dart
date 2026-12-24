@@ -14,16 +14,20 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int selectedIndex = 0;
 
-  final pages = const [
-    DashboardPage(),
-    AssistantPage(),
-    StudioPage(),
-    WorkspacePage(),
-    ProfilePage(),
-  ];
+  void openPage(int index) {
+    setState(() => selectedIndex = index);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final pages = [
+      DashboardPage(onOpen: openPage),
+      const AssistantPage(),
+      const StudioPage(),
+      const ProjectsPage(),
+      const ProfilePage(),
+    ];
+
     return Scaffold(
       body: SafeArea(
         child: IndexedStack(
@@ -36,9 +40,7 @@ class _HomeScreenState extends State<HomeScreen> {
         selectedIndex: selectedIndex,
         backgroundColor: const Color(0xFF11182A),
         indicatorColor: purple.withOpacity(0.25),
-        onDestinationSelected: (index) {
-          setState(() => selectedIndex = index);
-        },
+        onDestinationSelected: openPage,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
@@ -48,7 +50,7 @@ class _HomeScreenState extends State<HomeScreen> {
           NavigationDestination(
             icon: Icon(Icons.auto_awesome_outlined),
             selectedIcon: Icon(Icons.auto_awesome),
-            label: 'AI',
+            label: 'Multi-AI',
           ),
           NavigationDestination(
             icon: Icon(Icons.palette_outlined),
@@ -56,9 +58,9 @@ class _HomeScreenState extends State<HomeScreen> {
             label: 'Studio',
           ),
           NavigationDestination(
-            icon: Icon(Icons.grid_view_outlined),
-            selectedIcon: Icon(Icons.grid_view),
-            label: 'Workspace',
+            icon: Icon(Icons.folder_outlined),
+            selectedIcon: Icon(Icons.folder),
+            label: 'Projects',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
@@ -72,7 +74,9 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class DashboardPage extends StatelessWidget {
-  const DashboardPage({super.key});
+  final ValueChanged<int> onOpen;
+
+  const DashboardPage({required this.onOpen, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -114,51 +118,42 @@ class DashboardPage extends StatelessWidget {
               ),
               SizedBox(height: 8),
               Text(
-                'Discover tools to create, learn and work smarter.',
+                'One intelligent workspace for creating, learning and working.',
                 style: TextStyle(color: Colors.white70),
-              ),
-              SizedBox(height: 15),
-              Text(
-                'EXPLORE NEXORA →',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
               ),
             ],
           ),
         ),
         const SizedBox(height: 27),
-        const SectionTitle(title: 'Explore Features'),
+        const SectionTitle(title: 'AI & Creative Tools'),
         const SizedBox(height: 13),
-        const FeatureTile(
-          icon: Icons.auto_awesome,
-          title: 'AI Assistant',
-          subtitle: 'Intelligent conversations',
+        FeatureTile(
+          icon: Icons.psychology_outlined,
+          title: 'Multi-AI',
+          subtitle: 'Chat with different AI models',
+          onTap: () => onOpen(1),
         ),
-        const FeatureTile(
-          icon: Icons.palette_outlined,
-          title: 'AI Studio',
-          subtitle: 'Creative workspace',
+        FeatureTile(
+          icon: Icons.high_quality_outlined,
+          title: 'HD Image',
+          subtitle: 'Image enhancement workspace',
+          onTap: () => onOpen(2),
         ),
-        const FeatureTile(
-          icon: Icons.business_center_outlined,
-          title: 'Business',
-          subtitle: 'Manage business activities',
+        FeatureTile(
+          icon: Icons.image_search_outlined,
+          title: 'Image Generator',
+          subtitle: 'Create images from text prompts',
+          onTap: () => onOpen(2),
         ),
-        const FeatureTile(
-          icon: Icons.school_outlined,
-          title: 'Learning',
-          subtitle: 'Your personal learning space',
-        ),
-        const FeatureTile(
-          icon: Icons.task_alt,
-          title: 'Productivity',
-          subtitle: 'Organize your daily workflow',
+        FeatureTile(
+          icon: Icons.folder_special_outlined,
+          title: 'Projects',
+          subtitle: 'Organize your AI projects',
+          onTap: () => onOpen(3),
         ),
         const SizedBox(height: 15),
         const Text(
-          'NEXORA ONE • PHASE 1 PREVIEW',
+          'NEXORA ONE • PHASE 2',
           textAlign: TextAlign.center,
           style: TextStyle(color: Colors.white38, fontSize: 10),
         ),
@@ -177,46 +172,149 @@ class AssistantPage extends StatefulWidget {
 class _AssistantPageState extends State<AssistantPage> {
   final controller = TextEditingController();
 
+  String selectedModel = 'Auto Select';
+  String selectedMode = 'General AI';
+
+  final models = [
+    'Auto Select',
+    'OpenRouter',
+    'Groq',
+    'Cloudflare Workers AI',
+  ];
+
+  final modes = [
+    'General AI',
+    'Coding',
+    'Reasoning',
+    'Writing',
+    'Research',
+  ];
+
   @override
   void dispose() {
     controller.dispose();
     super.dispose();
   }
 
+  void showGatewayMessage() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('NEXORA AI Gateway belum terhubung.'),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const BrandHeader(title: 'AI Assistant'),
-        const Expanded(
-          child: Center(
-            child: Padding(
-              padding: EdgeInsets.all(25),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.auto_awesome, size: 65, color: cyan),
-                  SizedBox(height: 20),
-                  Text(
-                    'How can I help you?',
-                    style: TextStyle(
-                      fontSize: 23,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  SizedBox(height: 10),
-                  Text(
-                    'Your intelligent assistant is ready for integration.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.white60),
-                  ),
-                  SizedBox(height: 20),
-                  FeatureChip(label: 'Ask anything'),
-                  FeatureChip(label: 'Writing assistance'),
-                  FeatureChip(label: 'Learning support'),
-                ],
+        const BrandHeader(title: 'Multi-AI'),
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.all(18),
+            children: [
+              const Icon(
+                Icons.hub_rounded,
+                color: cyan,
+                size: 55,
               ),
-            ),
+              const SizedBox(height: 12),
+              const Text(
+                'NEXORA AI ENGINE',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1.5,
+                ),
+              ),
+              const SizedBox(height: 7),
+              const Text(
+                'One gateway. Multiple AI models.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.white60),
+              ),
+              const SizedBox(height: 25),
+              const SectionTitle(title: 'Select AI Provider'),
+              const SizedBox(height: 10),
+              DropdownButtonFormField<String>(
+                value: selectedModel,
+                dropdownColor: surface,
+                decoration: const InputDecoration(
+                  filled: true,
+                  fillColor: surface,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(14)),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+                items: models.map((model) {
+                  return DropdownMenuItem(
+                    value: model,
+                    child: Text(model),
+                  );
+                }).toList(),
+                onChanged: (value) {
+                  if (value != null) {
+                    setState(() => selectedModel = value);
+                  }
+                },
+              ),
+              const SizedBox(height: 22),
+              const SectionTitle(title: 'AI Mode'),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: modes.map((mode) {
+                  final selected = selectedMode == mode;
+                  return ChoiceChip(
+                    label: Text(mode),
+                    selected: selected,
+                    selectedColor: purple,
+                    onSelected: (_) {
+                      setState(() => selectedMode = mode);
+                    },
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 25),
+              Container(
+                padding: const EdgeInsets.all(17),
+                decoration: BoxDecoration(
+                  color: surface,
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(
+                      Icons.auto_awesome,
+                      color: cyan,
+                      size: 30,
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      selectedMode,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 7),
+                    Text(
+                      'Provider: $selectedModel',
+                      style: const TextStyle(color: Colors.white60),
+                    ),
+                    const SizedBox(height: 10),
+                    const Text(
+                      'AI Gateway integration is being prepared.',
+                      style: TextStyle(color: Colors.white54),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
         Padding(
@@ -229,13 +327,7 @@ class _AssistantPageState extends State<AssistantPage> {
               fillColor: surface,
               prefixIcon: const Icon(Icons.add),
               suffixIcon: IconButton(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('AI service is not connected yet.'),
-                    ),
-                  );
-                },
+                onPressed: showGatewayMessage,
                 icon: const Icon(Icons.send, color: cyan),
               ),
               border: OutlineInputBorder(
@@ -252,6 +344,24 @@ class _AssistantPageState extends State<AssistantPage> {
 
 class StudioPage extends StatelessWidget {
   const StudioPage({super.key});
+
+  void showComingSoon(BuildContext context, String feature) {
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: Text(feature),
+        content: const Text(
+          'Fitur ini sedang disiapkan. Integrasi layanan gambar akan dibuat pada tahap berikutnya.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -270,84 +380,98 @@ class StudioPage extends StatelessWidget {
           style: TextStyle(color: Colors.white60),
         ),
         const SizedBox(height: 25),
-        const FeatureTile(
-          icon: Icons.image_outlined,
-          title: 'AI Image Generator',
-          subtitle: 'Generate creative images',
+        FeatureTile(
+          icon: Icons.high_quality,
+          title: 'HD Image',
+          subtitle: 'Enhance and improve image quality',
+          onTap: () => showComingSoon(context, 'HD Image'),
         ),
-        const FeatureTile(
+        FeatureTile(
+          icon: Icons.auto_awesome,
+          title: 'Image Generator',
+          subtitle: 'Generate images from text prompts',
+          onTap: () => showComingSoon(context, 'Image Generator'),
+        ),
+        FeatureTile(
           icon: Icons.edit_note,
           title: 'AI Writing',
-          subtitle: 'Create text and content',
+          subtitle: 'Create and edit written content',
+          onTap: () => showComingSoon(context, 'AI Writing'),
         ),
-        const FeatureTile(
+        FeatureTile(
           icon: Icons.video_library_outlined,
           title: 'AI Video Studio',
           subtitle: 'Video creation workspace',
+          onTap: () => showComingSoon(context, 'AI Video Studio'),
         ),
-        const FeatureTile(
+        FeatureTile(
           icon: Icons.graphic_eq,
           title: 'AI Music Studio',
           subtitle: 'Explore music creation',
+          onTap: () => showComingSoon(context, 'AI Music Studio'),
         ),
-        const FeatureTile(
+        FeatureTile(
           icon: Icons.collections_outlined,
           title: 'My Gallery',
           subtitle: 'Your creative library',
+          onTap: () => showComingSoon(context, 'My Gallery'),
         ),
-        const SizedBox(height: 15),
-        const FeatureChip(label: 'Creative tools coming soon'),
       ],
     );
   }
 }
 
-class WorkspacePage extends StatelessWidget {
-  const WorkspacePage({super.key});
+class ProjectsPage extends StatelessWidget {
+  const ProjectsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        const BrandHeader(title: 'Workspace'),
+        const BrandHeader(title: 'Projects'),
         const SizedBox(height: 25),
         const Text(
-          'Your Digital Workspace',
-          style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
+          'Your Project Workspace',
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
         const Text(
-          'Everything organized in one place.',
+          'Organize your ideas and work in one place.',
           style: TextStyle(color: Colors.white60),
         ),
         const SizedBox(height: 22),
-        const FeatureTile(
-          icon: Icons.business_center_outlined,
-          title: 'Business',
-          subtitle: 'Sales, inventory and reports',
+        FeatureTile(
+          icon: Icons.add_circle_outline,
+          title: 'Create New Project',
+          subtitle: 'Start a new workspace',
+          onTap: () => _showMessage(context, 'Project creation'),
         ),
-        const FeatureTile(
-          icon: Icons.school_outlined,
-          title: 'Learning',
-          subtitle: 'Courses, quizzes and AI tutor',
+        FeatureTile(
+          icon: Icons.folder_open,
+          title: 'My Projects',
+          subtitle: 'View your saved projects',
+          onTap: () => _showMessage(context, 'My Projects'),
         ),
-        const FeatureTile(
-          icon: Icons.check_circle_outline,
-          title: 'Productivity',
-          subtitle: 'Tasks, notes and calendar',
+        FeatureTile(
+          icon: Icons.history,
+          title: 'Recent Activity',
+          subtitle: 'Continue your recent work',
+          onTap: () => _showMessage(context, 'Recent Activity'),
         ),
-        const FeatureTile(
+        FeatureTile(
           icon: Icons.cloud_outlined,
-          title: 'Cloud Storage',
-          subtitle: 'Files and digital storage',
-        ),
-        const FeatureTile(
-          icon: Icons.insights_outlined,
-          title: 'Insight',
-          subtitle: 'Activity and usage overview',
+          title: 'Cloud Workspace',
+          subtitle: 'Cloud storage integration',
+          onTap: () => _showMessage(context, 'Cloud Workspace'),
         ),
       ],
+    );
+  }
+
+  static void _showMessage(BuildContext context, String title) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('$title belum terhubung ke backend.')),
     );
   }
 }
@@ -401,12 +525,12 @@ class ProfilePage extends StatelessWidget {
         ),
         const FeatureTile(
           icon: Icons.workspace_premium_outlined,
-          title: 'Subscription',
-          subtitle: 'Explore membership plans',
+          title: 'Free AI Usage',
+          subtitle: 'View free usage and quotas',
         ),
         const SizedBox(height: 20),
         const Text(
-          'NEXORA ONE v1.0.0 • PREVIEW',
+          'NEXORA ONE v1.0.0 • PHASE 2',
           textAlign: TextAlign.center,
           style: TextStyle(color: Colors.white38, fontSize: 11),
         ),
@@ -438,7 +562,13 @@ class BrandHeader extends StatelessWidget {
           ),
           const Spacer(),
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Notifications will be available later.'),
+                ),
+              );
+            },
             icon: const Icon(Icons.notifications_none),
           ),
         ],
@@ -465,11 +595,13 @@ class FeatureTile extends StatelessWidget {
   final IconData icon;
   final String title;
   final String subtitle;
+  final VoidCallback? onTap;
 
   const FeatureTile({
     required this.icon,
     required this.title,
     required this.subtitle,
+    this.onTap,
     super.key,
   });
 
@@ -482,6 +614,7 @@ class FeatureTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
       ),
       child: ListTile(
+        onTap: onTap,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 5,
@@ -506,33 +639,6 @@ class FeatureTile extends StatelessWidget {
           Icons.arrow_forward_ios,
           size: 15,
           color: Colors.white54,
-        ),
-      ),
-    );
-  }
-}
-
-class FeatureChip extends StatelessWidget {
-  final String label;
-
-  const FeatureChip({required this.label, super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 15,
-          vertical: 10,
-        ),
-        decoration: BoxDecoration(
-          color: surface,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Text(
-          label,
-          style: const TextStyle(color: Colors.white70),
         ),
       ),
     );
