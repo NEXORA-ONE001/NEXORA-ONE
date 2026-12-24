@@ -32,6 +32,9 @@ jobs:
       - name: Check Flutter
         run: flutter --version
 
+      - name: Generate Android Platform
+        run: flutter create --platforms=android --project-name=nexora_one .
+
       - name: Install Dependencies
         run: flutter pub get
 
