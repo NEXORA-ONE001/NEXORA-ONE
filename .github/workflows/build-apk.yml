@@ -35,6 +35,60 @@ jobs:
       - name: Generate Android Platform
         run: flutter create --platforms=android --project-name=nexora_one .
 
+      - name: Configure NEXORA Native Launch Screen
+        run: |
+          mkdir -p android/app/src/main/res/values
+          mkdir -p android/app/src/main/res/drawable
+
+          cat > android/app/src/main/res/values/styles.xml <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="LaunchTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+                  <item name="android:windowBackground">@drawable/launch_background</item>
+                  <item name="android:windowNoTitle">true</item>
+                  <item name="android:windowActionModeOverlay">true</item>
+                  <item name="android:colorAccent">#29D9ED</item>
+                  <item name="android:statusBarColor">#080D1C</item>
+                  <item name="android:navigationBarColor">#080D1C</item>
+                  <item name="android:windowLightStatusBar">false</item>
+                  <item name="android:windowFullscreen">false</item>
+              </style>
+
+              <style name="NormalTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+                  <item name="android:windowBackground">#080D1C</item>
+                  <item name="android:statusBarColor">#080D1C</item>
+                  <item name="android:navigationBarColor">#080D1C</item>
+                  <item name="android:windowLightStatusBar">false</item>
+              </style>
+          </resources>
+          XML
+
+          cat > android/app/src/main/res/drawable/nexora_launch_mark.xml <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="oval">
+              <gradient
+                  android:startColor="#7957FF"
+                  android:endColor="#29D9ED"
+                  android:angle="45"/>
+              <stroke
+                  android:width="3dp"
+                  android:color="#29D9ED"/>
+          </shape>
+          XML
+
+          cat > android/app/src/main/res/drawable/launch_background.xml <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+              <item android:drawable="#080D1C"/>
+              <item
+                  android:drawable="@drawable/nexora_launch_mark"
+                  android:gravity="center"
+                  android:width="88dp"
+                  android:height="88dp"/>
+          </layer-list>
+          XML
+
       - name: Install Dependencies
         run: flutter pub get
 
