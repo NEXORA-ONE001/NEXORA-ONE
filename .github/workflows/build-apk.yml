@@ -40,6 +40,13 @@ jobs:
           mkdir -p android/app/src/main/res/values
           mkdir -p android/app/src/main/res/drawable
 
+          cat > android/app/src/main/res/values/colors.xml <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="nexora_navy">#080D1C</color>
+          </resources>
+          XML
+
           cat > android/app/src/main/res/values/styles.xml <<'XML'
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
@@ -51,11 +58,10 @@ jobs:
                   <item name="android:statusBarColor">#080D1C</item>
                   <item name="android:navigationBarColor">#080D1C</item>
                   <item name="android:windowLightStatusBar">false</item>
-                  <item name="android:windowFullscreen">false</item>
               </style>
 
               <style name="NormalTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
-                  <item name="android:windowBackground">#080D1C</item>
+                  <item name="android:windowBackground">@color/nexora_navy</item>
                   <item name="android:statusBarColor">#080D1C</item>
                   <item name="android:navigationBarColor">#080D1C</item>
                   <item name="android:windowLightStatusBar">false</item>
@@ -80,7 +86,7 @@ jobs:
           cat > android/app/src/main/res/drawable/launch_background.xml <<'XML'
           <?xml version="1.0" encoding="utf-8"?>
           <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-              <item android:drawable="#080D1C"/>
+              <item android:drawable="@color/nexora_navy"/>
               <item
                   android:drawable="@drawable/nexora_launch_mark"
                   android:gravity="center"
